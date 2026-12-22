@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Works Cited: Everything</title>
+<meta name="claude:search" content="An endless scrolling bibliography that tries to cite everything an AI model might have learned from. Shuffled website domains and books drift up a tilted near-black page in champagne serif type, over slowly moving Bezier curves, like an opening film crawl made of citations. A menu holds the artist statement and a citation to copy.">
+<meta name="description" content="A bibliography that tries to cite the entire internet, by Gabriel A. Aguilar.">
+<meta name="theme-color" content="#060606">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<script>try{const t=localStorage.getItem('portfolio-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<style>
+/* Colors match the portfolio. Day mode uses the same saved setting, so the choice carries across both sites. */
+:root{color-scheme:dark;--bg:#060606;--raised:#0e0e0e;--ink:#ede0c4;--ink-rgb:237,224,196;--name:#f2ede4;--curve-rgb:237,224,196;--seen:#a8926a}
+:root[data-theme=light]{color-scheme:light;--bg:#f3ecdd;--raised:#faf5ea;--ink:#140e07;--ink-rgb:20,14,7;--name:#0f0b06;--curve-rgb:70,52,28;--seen:#7d6235}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Times New Roman",Times,Tinos,serif}
+a{color:inherit;text-decoration-color:rgba(var(--ink-rgb),.35);text-underline-offset:.16em;text-decoration-thickness:1px}
+a:hover{text-decoration-color:currentColor}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0 12px}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#curves{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#stage{position:fixed;inset:0;overflow:hidden;perspective:105vh;perspective-origin:50% 100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+  -webkit-mask:linear-gradient(transparent 70px,#000 34%);mask:linear-gradient(transparent 70px,#000 34%)}
+#stage.drag{cursor:grabbing}
+#plane{position:absolute;bottom:0;left:50%;width:min(88vw,880px);height:300vh;translate:-50% 0;transform-origin:50% 100%;transform:rotateX(27deg)}
+#track{position:absolute;inset:0 0 auto;will-change:transform;text-align:center;font-size:clamp(23px,1.2vw + 17px,36px);line-height:1.45}
+#track p{margin:0;padding:0 0 .55em;overflow-wrap:anywhere;text-wrap:balance}
+#track .c a:visited{color:var(--seen)}
+#intro h1{color:var(--name);font-size:clamp(34px,6.2vw,72px);line-height:1.12;margin:0 0 .6em;font-weight:400;letter-spacing:.14em;margin-right:-.14em;text-transform:uppercase}
+#intro p{font-size:1.1em;padding-bottom:.9em;text-wrap:pretty}
+#intro h2{color:var(--name);font-size:1em;font-weight:400;letter-spacing:.24em;margin:2em 0 1.6em;text-transform:uppercase}
+header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;height:60px;padding:0 max(16px,3.4vw)}
+header{top:0;height:calc(60px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);border-bottom:1px solid rgba(var(--ink-rgb),.08);background:var(--bg)}
+footer{bottom:0;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid rgba(var(--ink-rgb),.08);font-size:15px}
+#logo{color:var(--name);font-size:14px;letter-spacing:.22em;text-decoration:none;margin-right:auto;white-space:nowrap;padding:12px 0}
+#flower{width:46px;height:46px;padding:0}#flower canvas{width:46px;height:46px;display:block}
+#menu{display:flex;align-items:center;gap:12px;padding:0 0 0 12px}
+#menu img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:30% 22%;border:1px solid rgba(var(--ink-rgb),.3)}
+#menu i{width:22px;height:13px;border-block:1px solid;position:relative}
+#menu i::after{content:"";position:absolute;inset:5px 0 auto;border-top:1px solid}
+footer button:first-child{padding-left:0}
+#count{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;opacity:.75}
+</style>
+<canvas id="curves" aria-hidden="true"></canvas>
+<main id="stage" aria-label="Scrolling list of citations"><div id="plane"><div id="track">
+<section id="intro">
+<h1>Works Cited: Everything</h1>
+<p>This is a list of every possible source an AI model could have drawn on to help make the project that sent you here.</p>
+<p>I can’t tell you which ones it used. The companies behind these models trained them on as much of the internet as they could reach, plus libraries’ worth of books, and nobody handed me the list.</p>
+<p>So I’m citing all of it. What follows is the web and the library, shuffled; no ranking, no alphabet, no end. Every name is a link. Go visit somebody.</p>
+<h2>Works Cited</h2>
+</section>
+</div></div></main>
+<header>
+<a id="logo" href="https://ubiquitousgabriel.github.io/Gabriel_Aguilar_WEBPortfolio/" target="_blank" rel="noopener">G. AGUILAR</a>
+<button id="flower" aria-label="Switch between night and day mode" title="Day / night"><canvas></canvas></button>
+<button id="menu" aria-haspopup="dialog" aria-label="Open the artist statement"><img src="headshot.jpg" alt=""><i></i></button>
+</header>
+<footer><button id="play">Pause</button><button id="skip">Skip intro</button><span id="count"></span></footer>
+
+<style>
+dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(100vw,620px);max-width:none;height:100%;max-height:none;border:0;border-left:1px solid rgba(var(--ink-rgb),.14);padding:max(10px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 56px max(24px,env(safe-area-inset-left));background:var(--raised);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#close{display:block;margin:0 -12px 6px auto}
+#face{display:block;width:176px;height:236px;object-fit:cover;border:1px solid rgba(var(--ink-rgb),.15);border-radius:3px;margin:0 0 22px}
+dialog h2{color:var(--name);font-size:36px;font-weight:400;line-height:1.1;margin:0 0 6px}
+dialog h3{color:var(--name);font-size:22px;font-weight:400;line-height:1.2;margin:38px 0 10px;padding-top:26px;border-top:1px solid rgba(var(--ink-rgb),.14)}
+dialog p{margin:0 0 16px;font-size:18px;line-height:1.65}
+.by{opacity:.7}
+#cite{padding-left:1.6em;text-indent:-1.6em;overflow-wrap:anywhere}
+#copy{border:1px solid rgba(var(--ink-rgb),.5);padding:0 20px}
+</style>
+<dialog id="panel" aria-labelledby="st">
+<button id="close">Close</button>
+<img id="face" src="headshot.jpg" alt="Gabriel Aguilar">
+<h2 id="st">Artist statement</h2>
+<p class="by">Gabriel A. Aguilar, creative technologist and immersive director</p>
+<p>When I use AI on a project, I want to cite my sources. I can’t. Large language models are built by huge companies pulling from the entirety of the internet and shelf after shelf of books, and there is no way for me to see what is shaping any given sentence, image or line of code. A normal bibliography asks a simple question: where did this come from? With these tools, the honest answer is that I don’t know, and that it could be anywhere.</p>
+<p>You can’t literally cite the entire internet. This is my earnest, if cheeky, attempt to do it anyway.</p>
+<p>Kirby Ferguson made the case that <a href="https://www.everythingisaremix.info/" target="_blank" rel="noopener noreferrer">everything is a remix</a>: we copy, transform and combine what came before us. I believe that about my own work, with or without a machine in the room. AI makes the remix enormous and then loses the credits. Every piece of media and literature that came before is a possible ingredient in what I make with it, and people made those things: the novelists, the forum moderators, the hobbyists with one page about one bird.</p>
+<p>So this page gives everything a platform, one line at a time. It can’t tell you what was taken. It can show you how much there was to take from, and it can put a real name in front of you that you might never have looked up. I link to it at the end of every project where I use AI, because “I don’t know exactly who to thank” should not mean thanking no one.</p>
+<h3>Cite this page</h3>
+<p id="cite">Aguilar, Gabriel A. <em>Works Cited: Everything</em>. 2026, https://ubiquitousgabriel.github.io/Works-Cited-Everything/.</p>
+<button id="copy">Copy citation</button>
+<h3>How the list works</h3>
+<p>The scroll shuffles <span id="nd">about 204,000</span> domains and <span id="nb">about 10,000</span> books differently on every visit, and up to 2,000 new domains join the list each day.</p>
+<p>While you watch, it also looks up random Wikipedia articles in a dozen languages and adds the sites they cite, along with random books from Open Library’s catalog. <span id="live"></span></p>
+<p>That is still a sample. In July 2026, <a href="https://www.netcraft.com/blog/july-2026-web-server-survey" target="_blank" rel="noopener noreferrer">Netcraft’s survey</a> heard back from about 1.49 billion sites. Reading one per second without sleeping, you would finish in about 47 years.</p>
+<p>These are possible sources, not confirmed ones. Known adult, gambling, malware and phishing addresses are filtered out. Some of the sites have died or changed hands since they were listed, and a link here is a citation rather than an endorsement.</p>
+<p>Domains come from <a href="https://tranco-list.eu/" target="_blank" rel="noopener noreferrer">Tranco</a>, <a href="https://github.com/opendns/public-domain-lists" target="_blank" rel="noopener noreferrer">OpenDNS</a> and <a href="https://github.com/zer0h/top-1000000-domains" target="_blank" rel="noopener noreferrer">zer0h</a>. The stored books come from <a href="https://github.com/zygmuntz/goodbooks-10k" target="_blank" rel="noopener noreferrer">goodbooks-10k</a> by Zygmunt Zając (CC BY-SA 4.0), reformatted here.</p>
+</dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),root=document.documentElement;
+const stage=$('stage'),plane=$('plane'),track=$('track'),panel=$('panel'),intro=$('intro');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- The lists ---------- */
+// A small first batch, so the crawl works before (or without) the full files.
+let domains=["ecosia.org", "ringid.com", "scoutmob.com", "muryouav.net", "dmxzone.com", "flemingssteakhouse.com", "omgtricks.com", "apsu.edu", "pta.gov.pk", "lekkoo.com", "newark.com", "landmarkcu.com", "blogbookmark.com", "dubaided.gov.ae", "angels4always.com", "very.co.uk", "adaptedmind.com", "velex.ir", "momoiro-ch.com", "trianglemoon.com", "webflow.com", "yododo.com", "greatbritishchefs.com", "geforce.com.tw", "brifinq.az", "builtlean.com", "vagas.com", "snipplr.com", "crestinulazi.ro", "easykobo.com", "tinyez.ir", "unisim.edu.sg", "nikestore.com.hk", "navbug.com", "foxmovies-jp.com", "gfk.com", "tsjfn.biz", "terra.com.br", "noozley.com", "get-digital-help.com", "borrowlenses.com", "psychiatryonline.org", "equitymaster.com", "izrsbbrtdqn.info", "adda247.com", "hangjia.com", "hundeschule-welpentreff.de", "soundandglory.com", "connectyourcare.com", "uploadfiles.eu", "mediamarkt.se", "573.jp", "ashmax.com", "deccoria.pl", "flachbildschirmfernseher.net", "manulife.com", "asco.org", "villagevoice.com", "restoclub.ru", "meditekyazilim.net"];
+let books=[["Allende, Isabel, and Margaret Sayers Peden", "City of the Beasts", "2002"], ["Sandford, John", "Sudden Prey", "1996"], ["Crayon, Geoffrey, et al", "The Legend of Sleepy Hollow and Other Stories", "1819"], ["Dahl, Roald, and Quentin Blake", "Charlie and the Great Glass Elevator", "1972"], ["Martin, Bill, Jr., and Eric Carle", "Panda Bear, Panda Bear, What Do You See?", "2003"], ["Ries, Al, and Jack Trout", "The 22 Immutable Laws of Marketing: Violate Them at Your Own Risk", "1993"], ["Carman, Patrick", "The Dark Hills Divide", "2003"], ["Crais, Robert", "Suspect", "2013"], ["Horowitz, Anthony", "Ark Angel", "2005"], ["Winchester, Simon", "The Map That Changed the World", "2001"], ["Jones, Darynda", "Second Grave on the Left", "2011"], ["Seth, Vikram", "A Suitable Boy", "1993"], ["Ishiguro, Kazuo", "When We Were Orphans", "2000"], ["Achor, Shawn", "The Happiness Advantage: The Seven Principles of Positive Psychology That Fuel Success and Performance at Work", "2010"], ["Palahniuk, Chuck", "Beautiful You", "2014"], ["Martin, Steve", "The Pleasure of My Company", "2003"], ["Butcher, Jim", "Storm Front", "2000"], ["Willingham, Bill, et al", "Fables, Vol. 10: The Good Prince", "2008"], ["Marwood, Alex", "The Wicked Girls", "2008"], ["Hay, Louise L.", "Heal Your Body: The Mental Causes for Physical Illness and the Metaphysical Way to Overcome Them", "1976"]];
+
+// Walks a list in random order without repeats: random start, random step that shares no factor with the length.
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function walker(list){
+  const n=list.length;let i=Math.floor(Math.random()*n),step=1;
+  if(n>2)do step=1+Math.floor(Math.random()*(n-1));while(gcd(step,n)>1);
+  return()=>list[i=(i+step)%n];
+}
+let nextDomain=walker(domains),nextBook=walker(books);
+
+function csv(t){
+  const out=[];let row=[],cell='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+    else if(c==='"')q=true;else if(c===','){row.push(cell);cell=''}
+    else if(c==='\n'){row.push(cell);out.push(row);row=[];cell=''}else cell+=c}
+  return out.slice(1);
+}
+const get=async f=>{const r=await fetch(f);if(!r.ok)throw r.status;return r.text()};
+get('data/domains.csv').then(t=>{domains=t.trim().split('\n').slice(1);nextDomain=walker(domains);$('nd').textContent=domains.length.toLocaleString('en-US')}).catch(()=>{});
+get('data/books.csv').then(t=>{books=csv(t);nextBook=walker(books);$('nb').textContent=books.length.toLocaleString('en-US')}).catch(()=>{});
+
+/* ---------- Live names, fetched while you watch ---------- */
+const LANGS=['en','en','es','fr','de','ja','pt','ar','id','sw','tr','uk','ko'];
+const SUBJECTS=['history','poetry','science','music','theater','cooking','nature','philosophy','art','fiction','architecture','travel','mathematics','folklore','film','gardening'];
+const BAD=/porn|sex|xxx|fuck|nude|erotic|casino|poker|hentai|escort|torrent/i;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const seen=new Set(),liveSites=[],liveBooks=[];
+let liveCount=0,fails=0,nextTry=0;
+function addSite(url){
+  url=url.replace(/^https?:\/\/(web\.archive\.org\/web|wayback\.archive-it\.org\/\w+)\/[^/]+\/(?=https?:)/,'');
+  let d;try{d=new URL(url).hostname.replace(/^www\./,'')}catch{return}
+  if(!/^([a-z0-9-]+\.)+[a-z]{2,}$/.test(d)||d.length>38||d.includes('xn--')||BAD.test(d)||seen.has(d))return;
+  seen.add(d);liveSites.push(d);
+}
+async function live(){
+  if(document.hidden||fails>3||performance.now()<nextTry)return;
+  nextTry=performance.now()+15000;
+  try{
+    if(liveSites.length<25){
+      const u=`https://${pick(LANGS)}.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=20&prop=extlinks&ellimit=500&format=json&formatversion=2&origin=*`;
+      const j=JSON.parse(await get(u));
+      for(const p of j.query?.pages||[])for(const l of p.extlinks||[])addSite(l.url);
+      liveSites.sort(()=>Math.random()-.5);
+    }
+    if(liveBooks.length<6){
+      const u=`https://openlibrary.org/search.json?q=subject:${pick(SUBJECTS)}&sort=random_${Math.floor(Math.random()*1e6)}&limit=20&fields=title,author_name,first_publish_year,key`;
+      const j=JSON.parse(await get(u));
+      for(const b of j.docs||[])if(b.title&&b.title.length<110&&!BAD.test(b.title)&&!seen.has(b.key)){
+        seen.add(b.key);liveBooks.push([b.author_name?.[0]||'',b.title,b.first_publish_year||'','https://openlibrary.org'+b.key]);
+      }
+    }
+    fails=0;
+  }catch{fails++;nextTry=performance.now()+60000*fails}
+}
+
+/* ---------- Citations ---------- */
+function link(text,href){
+  const a=document.createElement('a');a.textContent=text;a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.draggable=false;return a;
+}
+function citation(){
+  const p=document.createElement('p');p.className='c';
+  if(Math.random()<.18){
+    const fresh=liveBooks.length&&Math.random()<.6;if(fresh)liveCount++;
+    const [author,title,year,href]=fresh?liveBooks.pop():nextBook(),em=document.createElement('em');
+    em.append(link(title,href||'https://openlibrary.org/search?q='+encodeURIComponent(title+' '+author.split(',')[0])));
+    p.append(author?author+(author.endsWith('.')?' ':'. '):'',em,(/[?!.]$/.test(title)?'':'.')+(year?` ${year}.`:''));
+  }else{
+    const fresh=liveSites.length&&Math.random()<.6;if(fresh)liveCount++;
+    const d=fresh?liveSites.pop():nextDomain();
+    p.append(link(d,'http://'+d));
+    if(d.length>20)p.style.fontSize=`min(1em,${160/d.length}vw)`; // long names shrink to stay on one line
+  }
+  return p;
+}
+
+/* ---------- The crawl ---------- */
+let H=0,y=0,h=0,total=0,paused=still,hover=false,drag=null,speed=0,last=0,moved=false;
+const n=x=>x.toLocaleString('en-US');
+const start=()=>H-innerHeight*(innerWidth<600?1.12:1.08);
+const top0=()=>track.firstElementChild===intro?start():0;
+function fill(){
+  let added=false;
+  while(y+h<H+80){const f=document.createDocumentFragment();for(let i=0;i<4;i++)f.append(citation());track.append(f);total+=4;h=track.offsetHeight;added=true}
+  let c;while((c=track.firstElementChild)&&y+c.offsetHeight<-900){const k=c.offsetHeight;c.remove();y+=k;h-=k}
+  if(added){
+    $('count').textContent=n(total)+' cited'+(liveCount?`, ${n(liveCount)} live`:'');
+    if(liveCount)$('live').textContent=`So far on this visit: ${n(liveCount)}.`;
+    if(liveSites.length<25||liveBooks.length<6)live();
+  }
+}
+function place(){y=Math.min(y,top0());fill();track.style.transform=`translate3d(0,${y}px,0)`}
+function restart(){track.replaceChildren(intro);h=track.offsetHeight;y=start();total=liveCount=0;place()}
+function size(){const old=H;H=plane.offsetHeight;h=track.offsetHeight;y+=H-old;place()}
+const label=()=>$('play').textContent=paused?'Play':'Pause';
+$('play').onclick=()=>{paused=!paused;label()};
+$('skip').onclick=()=>{
+  if($('skip').textContent==='Start over'){restart();$('skip').textContent='Skip intro';return}
+  if(intro.isConnected)y=Math.min(y,H-innerHeight*.9-intro.offsetHeight);
+  place();$('skip').textContent='Start over';
+};
+stage.addEventListener('wheel',e=>{y-=e.deltaY*(e.deltaMode?24:1);place()},{passive:true});
+stage.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')hover=!!e.target.closest('a')});
+stage.addEventListener('pointerleave',()=>hover=false);
+stage.addEventListener('pointerdown',e=>{if(e.button)return;drag={y:e.clientY,id:e.pointerId};moved=false;speed=0});
+addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  if(!moved&&Math.abs(e.clientY-drag.y)<7)return;
+  moved=true;stage.classList.add('drag');y+=(e.clientY-drag.y)*1.5;drag.y=e.clientY;place();
+});
+for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{drag=null;stage.classList.remove('drag')});
+stage.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},true);
+stage.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hover=true});
+stage.addEventListener('focusout',()=>hover=false);
+stage.addEventListener('scroll',()=>stage.scrollTop=0);
+addEventListener('keydown',e=>{
+  if(panel.open||e.target.closest('button'))return;
+  if(e.key===' '){e.preventDefault();$('play').click()}
+  const d={ArrowDown:-120,ArrowUp:120,PageDown:-innerHeight,PageUp:innerHeight}[e.key];
+  if(d){e.preventDefault();y+=d;place()}
+});
+
+/* ---------- Menu ---------- */
+$('menu').onclick=()=>panel.showModal();
+$('close').onclick=()=>panel.close();
+panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close()});
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('cite').textContent);$('copy').textContent='Copied'}
+  catch{const r=document.createRange(),s=getSelection();r.selectNodeContents($('cite'));s.removeAllRanges();s.addRange(r);$('copy').textContent='Selected; copy it from here'}
+};
+
+/* ---------- Drifting Bezier curves (same algorithm as the portfolio) ---------- */
+const bg=$('curves'),bx=bg.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
+const light=()=>root.dataset.theme==='light';
+let curves=[],rgb='';
+const readColor=()=>rgb=getComputedStyle(root).getPropertyValue('--curve-rgb').trim();
+function sizeCurves(){
+  const w=innerWidth,v=innerHeight;bg.width=w*dpr;bg.height=v*dpr;bx.setTransform(dpr,0,0,dpr,0,0);
+  if(curves.length&&curves.w===w){curves.v=v;return}
+  // Each curve is four points (start, two handles, end); each point has x, y and a velocity.
+  curves=Array.from({length:14},()=>({alpha:.09+Math.random()*.11,p:[.3,.22,.22,.3].map(s=>
+    ({x:Math.random()*w,y:Math.random()*v,vx:(Math.random()-.5)*s,vy:(Math.random()-.5)*s}))}));
+  curves.w=w;curves.v=v;
+}
+function drawCurves(f){
+  const {w,v}=curves;bx.clearRect(0,0,w,v);bx.lineWidth=.85;
+  for(const {alpha,p} of curves){
+    for(const q of p){
+      q.x+=q.vx*f;q.y+=q.vy*f;
+      if(q.x<0||q.x>w){q.vx*=-1;q.x=Math.max(0,Math.min(w,q.x))}
+      if(q.y<0||q.y>v){q.vy*=-1;q.y=Math.max(0,Math.min(v,q.y))}
+    }
+    bx.beginPath();bx.moveTo(p[0].x,p[0].y);bx.bezierCurveTo(p[1].x,p[1].y,p[2].x,p[2].y,p[3].x,p[3].y);
+    bx.strokeStyle=`rgba(${rgb},${alpha})`;bx.stroke();
+  }
+}
+
+/* ---------- Bezier flower: the day / night button (from the business card) ---------- */
+const S=46,fc=$('flower').firstElementChild,fx=fc.getContext('2d');
+fc.width=fc.height=S*dpr;fx.scale(dpr,dpr);fx.lineCap='round';
+const RINGS=[{n:13,rm:1,hue:32,alpha:.72,spd:1,lw:.9},{n:10,rm:.7,hue:20,alpha:.45,spd:.65,lw:.75},{n:16,rm:1.3,hue:44,alpha:.32,spd:1.35,lw:.6}];
+for(const [s,r] of RINGS.entries())r.c=Array.from({length:r.n},(_,i)=>({a:i/r.n*Math.PI*2,ph:s*2.1+i*.47,ps:.28+i%3*.09,wa:.07+i%4*.025,
+  p1:s*2.1+i*.91,p2:s*2.1+i*1.37,cs:.22+i%5*.06,r1:.35,t1:.35,r2:.35,t2:.35}));
+const pt=(a,r)=>[S/2+Math.cos(a)*r,S/2+Math.sin(a)*r];
+function drawFlower(t){
+  const L=light(),sat=L?45:30,lum=L?24:80;fx.clearRect(0,0,S,S);
+  for(const r of RINGS)r.c.forEach((c,i)=>{
+    if(Math.random()<.003)c.t1=.12+Math.random()*.6;
+    if(Math.random()<.003)c.t2=.12+Math.random()*.6;
+    c.r1+=(c.t1-c.r1)*.007;c.r2+=(c.t2-c.r2)*.007;
+    const x=r.c[(i+1)%r.n],R=S*.32*r.rm;
+    const a1=c.a+Math.sin(t*c.ps*r.spd+c.ph)*c.wa,a2=x.a+Math.sin(t*x.ps*r.spd+x.ph)*x.wa;
+    const p1=pt(a1,R),h1=pt(a1+Math.sin(t*c.cs*r.spd+c.p1)*1.1,R*c.r1),h2=pt(a2+Math.sin(t*c.cs*r.spd+c.p2)*1.1,R*c.r2),p2=pt(a2,R);
+    const al=Math.min(1,r.alpha*(L?1.25:1)*(.55+.45*Math.sin(t*.5*r.spd+c.ph)));
+    fx.beginPath();fx.moveTo(...p1);fx.bezierCurveTo(...h1,...h2,...p2);
+    for(const [w,k] of [[r.lw*3.5,.18],[r.lw,1]]){fx.lineWidth=w;fx.strokeStyle=`hsla(${r.hue},${sat}%,${lum}%,${al*k})`;fx.stroke()}
+  });
+}
+function themed(){readColor();document.querySelector('meta[name=theme-color]').content=light()?'#f3ecdd':'#060606';if(still){drawCurves(0);drawFlower(3)}}
+$('flower').onclick=()=>{
+  const m=light()?'dark':'light';root.dataset.theme=m;
+  try{localStorage.setItem('portfolio-theme',m)}catch{}
+  themed();
+};
+const watch=new MutationObserver(themed);watch.observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- One loop drives everything ---------- */
+function tick(t){
+  const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  const goal=paused||hover||drag||panel.open?0:innerHeight*.085;
+  speed+=(goal-speed)*Math.min(1,dt*5);
+  if(speed>.4){y-=speed*dt;place()}
+  if(!still){drawCurves(dt*60);drawFlower(t/1000)}
+  requestAnimationFrame(tick);
+}
+H=plane.offsetHeight;sizeCurves();themed();restart();label();live();
+addEventListener('resize',()=>{sizeCurves();size();if(still)drawCurves(0)});
+requestAnimationFrame(tick);
+}
+</script></body></html>
