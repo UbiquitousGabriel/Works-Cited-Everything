@@ -30,9 +30,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 #track .c a:visited{color:var(--seen)}
 #track .found{font-size:1.45em;color:var(--name);padding:.5em 0;margin:.35em 0 .9em;border-block:1px solid rgba(var(--ink-rgb),.45);animation:arrive 1.4s ease-out}
 @keyframes arrive{from{opacity:0;scale:1.25}}
-#intro h1{color:var(--name);font-size:clamp(34px,6.2vw,72px);line-height:1.12;margin:0 0 .6em;font-weight:400;letter-spacing:.14em;margin-right:-.14em;text-transform:uppercase}
-#intro p{font-size:1.1em;padding-bottom:.9em;text-wrap:pretty}
-#intro h2{color:var(--name);font-size:1em;font-weight:400;letter-spacing:.24em;margin:2em 0 1.6em;text-transform:uppercase}
+#intro h1{color:var(--name);font-size:clamp(38px,6.2vw,76px);line-height:1.12;margin:0 0 1em;font-weight:400;letter-spacing:.14em;margin-right:-.14em;text-transform:uppercase}
 header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;height:60px;padding:0 max(16px,3.4vw)}
 header{top:0;height:calc(60px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);border-bottom:1px solid rgba(var(--ink-rgb),.08);background:var(--bg)}
 footer{bottom:0;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid rgba(var(--ink-rgb),.08);font-size:15px}
@@ -50,10 +48,6 @@ footer button:first-child{padding-left:0}
 <main id="stage" aria-label="Scrolling list of citations"><div id="plane"><div id="track">
 <section id="intro">
 <h1>Works Cited: Everything</h1>
-<p>This is a list of every possible source an AI model could have drawn on to help make the project that sent you here.</p>
-<p>I can’t tell you which ones it used. The companies behind these models trained them on as much of the internet as they could reach, plus libraries’ worth of books, and nobody handed me the list.</p>
-<p>So I’m citing all of it. What follows is the web and the library, shuffled; no ranking, no alphabet, no end. Every name is a link. Go visit somebody. If you don’t see yourself, search for your name, your book or your site.</p>
-<h2>Works Cited</h2>
 </section>
 </div></div></main>
 <header>
@@ -62,7 +56,7 @@ footer button:first-child{padding-left:0}
 <button id="flower" aria-label="Switch between night and day mode" title="Day / night"><canvas></canvas></button>
 <button id="menu" aria-haspopup="dialog" aria-label="Open the artist statement"><img src="headshot.jpg" alt=""><i></i></button>
 </header>
-<footer><button id="play">Pause</button><button id="skip">Skip intro</button><span id="count"></span></footer>
+<footer><button id="play">Pause</button><button id="again">Start over</button><span id="count"></span></footer>
 
 <style>
 #panel{position:fixed;inset:0 0 0 auto;margin:0;width:min(100vw,620px);max-width:none;height:100%;max-height:none;border:0;border-left:1px solid rgba(var(--ink-rgb),.14);padding:max(10px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 56px max(24px,env(safe-area-inset-left));background:var(--raised);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
@@ -218,7 +212,7 @@ function citation(){
 /* ---------- The crawl ---------- */
 let H=0,y=0,h=0,total=0,paused=still,hover=false,drag=null,speed=0,last=0,moved=false,hold=0;
 const n=x=>x.toLocaleString('en-US');
-const start=()=>H-innerHeight*(innerWidth<600?1.12:1.08);
+const start=()=>H-innerHeight*.62;
 const top0=()=>track.firstElementChild===intro?start():0;
 function fill(){
   let added=false;
@@ -235,11 +229,7 @@ function restart(){track.replaceChildren(intro);h=track.offsetHeight;y=start();t
 function size(){const old=H;H=plane.offsetHeight;h=track.offsetHeight;y+=H-old;place()}
 const label=()=>$('play').textContent=paused?'Play':'Pause';
 $('play').onclick=()=>{paused=!paused;label()};
-$('skip').onclick=()=>{
-  if($('skip').textContent==='Start over'){restart();$('skip').textContent='Skip intro';return}
-  if(intro.isConnected)y=Math.min(y,H-innerHeight*.9-intro.offsetHeight);
-  place();$('skip').textContent='Start over';
-};
+$('again').onclick=restart;
 stage.addEventListener('wheel',e=>{y-=e.deltaY*(e.deltaMode?24:1);place()},{passive:true});
 stage.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')hover=!!e.target.closest('a')});
 stage.addEventListener('pointerleave',()=>hover=false);

@@ -27,6 +27,7 @@ BAD_WORDS = re.compile(
     r"|playboy|hooker|swinger|incest|loli|rape|nazi|nigg|jizz|tube8|redtube|youjiz|spank|brazz|bang|viagra|cialis"
     r"|casino|poker|slots?|bet\d|\dbet|bet\.|togel|judi|gacor|jackpot|torrent|warez|crack|keygen|pirate|malware|phish"
     r"|doubleclick|adserv|track(er|ing)|redirect|popunder|popads|popcash|adsrv|^ads?\d*\.|girls|babes|dating|jav"
+    r"|vegas\d|\d{2,}jaya|jaya\d|toto\d|\d{2,}(?:win|slot|toto)"
     r"|18\+?|amateur|voyeur|webcam|shemale|tranny|ass(es)?\.|bigass|suck|horny|kink|stripper|vagina|penis|upskirt|download",
     re.I)
 BAD_TLDS = set("xxx porn sex adult top click loan win bid download stream gdn men review party trade date racing "
