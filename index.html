@@ -2,15 +2,15 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Works Cited: Everything</title>
-<meta name="claude:search" content="An endless scrolling bibliography that tries to cite everything an AI model might have learned from. Shuffled website domains and books drift up a tilted near-black page in champagne serif type, over slowly moving Bezier curves, like an opening film crawl made of citations. A menu holds the artist statement and a citation to copy.">
+<meta name="claude:search" content="An endless scrolling bibliography that tries to cite everything an AI model might have learned from. Shuffled website domains and books drift up a tilted near-black page in champagne serif type; it works like an opening film crawl made of citations. Visitors can search for their own name, book or website and send it into the scroll. A menu holds the artist statement and a citation to copy.">
 <meta name="description" content="A bibliography that tries to cite the entire internet, by Gabriel A. Aguilar.">
 <meta name="theme-color" content="#060606">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <script>try{const t=localStorage.getItem('portfolio-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <style>
 /* Colors match the portfolio. Day mode uses the same saved setting, so the choice carries across both sites. */
-:root{color-scheme:dark;--bg:#060606;--raised:#0e0e0e;--ink:#ede0c4;--ink-rgb:237,224,196;--name:#f2ede4;--curve-rgb:237,224,196;--seen:#a8926a}
-:root[data-theme=light]{color-scheme:light;--bg:#f3ecdd;--raised:#faf5ea;--ink:#140e07;--ink-rgb:20,14,7;--name:#0f0b06;--curve-rgb:70,52,28;--seen:#7d6235}
+:root{color-scheme:dark;--bg:#060606;--raised:#0e0e0e;--ink:#ede0c4;--ink-rgb:237,224,196;--name:#f2ede4;--seen:#a8926a}
+:root[data-theme=light]{color-scheme:light;--bg:#f3ecdd;--raised:#faf5ea;--ink:#140e07;--ink-rgb:20,14,7;--name:#0f0b06;--seen:#7d6235}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 "Times New Roman",Times,Tinos,serif}
@@ -21,7 +21,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#curves{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #stage{position:fixed;inset:0;overflow:hidden;perspective:105vh;perspective-origin:50% 100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
   -webkit-mask:linear-gradient(transparent 70px,#000 34%);mask:linear-gradient(transparent 70px,#000 34%)}
 #stage.drag{cursor:grabbing}
@@ -29,6 +28,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 #track{position:absolute;inset:0 0 auto;will-change:transform;text-align:center;font-size:clamp(23px,1.2vw + 17px,36px);line-height:1.45}
 #track p{margin:0;padding:0 0 .55em;overflow-wrap:anywhere;text-wrap:balance}
 #track .c a:visited{color:var(--seen)}
+#track .found{font-size:1.45em;color:var(--name);padding:.5em 0;margin:.35em 0 .9em;border-block:1px solid rgba(var(--ink-rgb),.45);animation:arrive 1.4s ease-out}
+@keyframes arrive{from{opacity:0;scale:1.25}}
 #intro h1{color:var(--name);font-size:clamp(34px,6.2vw,72px);line-height:1.12;margin:0 0 .6em;font-weight:400;letter-spacing:.14em;margin-right:-.14em;text-transform:uppercase}
 #intro p{font-size:1.1em;padding-bottom:.9em;text-wrap:pretty}
 #intro h2{color:var(--name);font-size:1em;font-weight:400;letter-spacing:.24em;margin:2em 0 1.6em;text-transform:uppercase}
@@ -37,6 +38,8 @@ header{top:0;height:calc(60px + env(safe-area-inset-top));padding-top:env(safe-a
 footer{bottom:0;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid rgba(var(--ink-rgb),.08);font-size:15px}
 #logo{color:var(--name);font-size:14px;letter-spacing:.22em;text-decoration:none;margin-right:auto;white-space:nowrap;padding:12px 0}
 #flower{width:46px;height:46px;padding:0}#flower canvas{width:46px;height:46px;display:block}
+#find{display:flex;align-items:center;gap:8px;font-size:15px}
+@media(max-width:600px){#find span{display:none}}
 #menu{display:flex;align-items:center;gap:12px;padding:0 0 0 12px}
 #menu img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:30% 22%;border:1px solid rgba(var(--ink-rgb),.3)}
 #menu i{width:22px;height:13px;border-block:1px solid;position:relative}
@@ -44,25 +47,25 @@ footer{bottom:0;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:e
 footer button:first-child{padding-left:0}
 #count{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;opacity:.75}
 </style>
-<canvas id="curves" aria-hidden="true"></canvas>
 <main id="stage" aria-label="Scrolling list of citations"><div id="plane"><div id="track">
 <section id="intro">
 <h1>Works Cited: Everything</h1>
 <p>This is a list of every possible source an AI model could have drawn on to help make the project that sent you here.</p>
 <p>I can’t tell you which ones it used. The companies behind these models trained them on as much of the internet as they could reach, plus libraries’ worth of books, and nobody handed me the list.</p>
-<p>So I’m citing all of it. What follows is the web and the library, shuffled; no ranking, no alphabet, no end. Every name is a link. Go visit somebody.</p>
+<p>So I’m citing all of it. What follows is the web and the library, shuffled; no ranking, no alphabet, no end. Every name is a link. Go visit somebody. If you don’t see yourself, search for your name, your book or your site.</p>
 <h2>Works Cited</h2>
 </section>
 </div></div></main>
 <header>
 <a id="logo" href="https://ubiquitousgabriel.github.io/Gabriel_Aguilar_WEBPortfolio/" target="_blank" rel="noopener">G. AGUILAR</a>
+<button id="find" aria-haspopup="dialog" aria-label="Search the list"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5.5 5.5"/></svg><span>Search</span></button>
 <button id="flower" aria-label="Switch between night and day mode" title="Day / night"><canvas></canvas></button>
 <button id="menu" aria-haspopup="dialog" aria-label="Open the artist statement"><img src="headshot.jpg" alt=""><i></i></button>
 </header>
 <footer><button id="play">Pause</button><button id="skip">Skip intro</button><span id="count"></span></footer>
 
 <style>
-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(100vw,620px);max-width:none;height:100%;max-height:none;border:0;border-left:1px solid rgba(var(--ink-rgb),.14);padding:max(10px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 56px max(24px,env(safe-area-inset-left));background:var(--raised);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#panel{position:fixed;inset:0 0 0 auto;margin:0;width:min(100vw,620px);max-width:none;height:100%;max-height:none;border:0;border-left:1px solid rgba(var(--ink-rgb),.14);padding:max(10px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 56px max(24px,env(safe-area-inset-left));background:var(--raised);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 #close{display:block;margin:0 -12px 6px auto}
 #face{display:block;width:176px;height:236px;object-fit:cover;border:1px solid rgba(var(--ink-rgb),.15);border-radius:3px;margin:0 0 22px}
@@ -70,6 +73,23 @@ dialog h2{color:var(--name);font-size:36px;font-weight:400;line-height:1.1;margi
 dialog h3{color:var(--name);font-size:22px;font-weight:400;line-height:1.2;margin:38px 0 10px;padding-top:26px;border-top:1px solid rgba(var(--ink-rgb),.14)}
 dialog p{margin:0 0 16px;font-size:18px;line-height:1.65}
 .by{opacity:.7}
+#finder{position:fixed;inset:0;margin:0 auto auto;width:min(100vw,720px);max-width:none;max-height:100%;border:1px solid rgba(var(--ink-rgb),.14);border-top:0;padding:max(10px,env(safe-area-inset-top)) max(20px,4vw) 28px;background:var(--raised);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#finder h2{font-size:30px;margin:0 0 14px}
+#finder .shut{display:block;margin:0 -12px 0 auto}
+#finder form{display:flex;gap:10px}
+#finder input{flex:1;font:inherit;font-size:19px;color:var(--name);background:var(--bg);border:1px solid rgba(var(--ink-rgb),.35);border-radius:0;height:50px;padding:0 14px}
+#finder input::placeholder{color:var(--ink);opacity:.55}
+.box{border:1px solid rgba(var(--ink-rgb),.5);padding:0 18px}
+#say{margin:16px 0 0!important;font-size:16px!important;min-height:1.65em;opacity:.8}
+#hits{list-style:none;margin:6px 0 0;padding:0}
+#hits li{padding:16px 0;border-top:1px solid rgba(var(--ink-rgb),.14)}
+#hits li:first-child{padding:22px 0;border-top:0}
+#hits p{margin:0;font-size:20px;line-height:1.4;overflow-wrap:anywhere}
+#hits li:first-child p{font-size:clamp(25px,5vw,34px);line-height:1.25;color:var(--name)}
+#hits div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin-top:6px;font-size:15px}
+#hits div span{opacity:.7}#hits button{padding:0;text-decoration:underline;text-underline-offset:.2em}
+#none{border-top:1px solid rgba(var(--ink-rgb),.14);padding-top:18px}
+#none div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}#none a{padding:10px 0;font-size:16px}
 #cite{padding-left:1.6em;text-indent:-1.6em;overflow-wrap:anywhere}
 #copy{border:1px solid rgba(var(--ink-rgb),.5);padding:0 20px}
 </style>
@@ -88,15 +108,25 @@ dialog p{margin:0 0 16px;font-size:18px;line-height:1.65}
 <h3>How the list works</h3>
 <p>The scroll shuffles <span id="nd">about 204,000</span> domains and <span id="nb">about 10,000</span> books differently on every visit, and up to 2,000 new domains join the list each day.</p>
 <p>While you watch, it also looks up random Wikipedia articles in a dozen languages and adds the sites they cite, along with random books from Open Library’s catalog. <span id="live"></span></p>
+<p>Search checks the stored list first. Then your browser asks Open Library, Crossref and Wikipedia about names and titles, or Google’s public DNS about a web address, so those services see what you typed. A match means the work or site exists, not that a model was trained on it.</p>
 <p>That is still a sample. In July 2026, <a href="https://www.netcraft.com/blog/july-2026-web-server-survey" target="_blank" rel="noopener noreferrer">Netcraft’s survey</a> heard back from about 1.49 billion sites. Reading one per second without sleeping, you would finish in about 47 years.</p>
 <p>These are possible sources, not confirmed ones. Known adult, gambling, malware and phishing addresses are filtered out. Some of the sites have died or changed hands since they were listed, and a link here is a citation rather than an endorsement.</p>
 <p>Domains come from <a href="https://tranco-list.eu/" target="_blank" rel="noopener noreferrer">Tranco</a>, <a href="https://github.com/opendns/public-domain-lists" target="_blank" rel="noopener noreferrer">OpenDNS</a> and <a href="https://github.com/zer0h/top-1000000-domains" target="_blank" rel="noopener noreferrer">zer0h</a>. The stored books come from <a href="https://github.com/zygmuntz/goodbooks-10k" target="_blank" rel="noopener noreferrer">goodbooks-10k</a> by Zygmunt Zając (CC BY-SA 4.0), reformatted here.</p>
 </dialog>
 
+<dialog id="finder" aria-labelledby="ft">
+<button class="shut" id="shut">Close</button>
+<h2 id="ft">Find yourself</h2>
+<form id="ask"><input id="q" type="search" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Your name, book or website" placeholder="Your name, book or website"><button class="box">Search</button></form>
+<p id="say" role="status"></p>
+<ol id="hits"></ol>
+<div id="none" hidden><p>Not you? You can still be cited.</p><div><button class="box" id="addme">Put me in the scroll</button><a id="issue" target="_blank" rel="noopener noreferrer">Ask to join for good (uses GitHub)</a></div></div>
+</dialog>
+
 <script>
 {
 const $=i=>document.getElementById(i),root=document.documentElement;
-const stage=$('stage'),plane=$('plane'),track=$('track'),panel=$('panel'),intro=$('intro');
+const stage=$('stage'),plane=$('plane'),track=$('track'),panel=$('panel'),finder=$('finder'),intro=$('intro');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- The lists ---------- */
@@ -122,8 +152,8 @@ function csv(t){
   return out.slice(1);
 }
 const get=async f=>{const r=await fetch(f);if(!r.ok)throw r.status;return r.text()};
-get('data/domains.csv').then(t=>{domains=t.trim().split('\n').slice(1);nextDomain=walker(domains);$('nd').textContent=domains.length.toLocaleString('en-US')}).catch(()=>{});
-get('data/books.csv').then(t=>{books=csv(t);nextBook=walker(books);$('nb').textContent=books.length.toLocaleString('en-US')}).catch(()=>{});
+const domainsReady=get('data/domains.csv').then(t=>{domains=t.trim().split('\n').slice(1);nextDomain=walker(domains);$('nd').textContent=domains.length.toLocaleString('en-US')}).catch(()=>{});
+const booksReady=get('data/books.csv').then(t=>{books=csv(t);nextBook=walker(books);$('nb').textContent=books.length.toLocaleString('en-US')}).catch(()=>{});
 
 /* ---------- Live names, fetched while you watch ---------- */
 const LANGS=['en','en','es','fr','de','ja','pt','ar','id','sw','tr','uk','ko'];
@@ -163,24 +193,30 @@ async function live(){
 function link(text,href){
   const a=document.createElement('a');a.textContent=text;a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.draggable=false;return a;
 }
-function citation(){
+// An entry is one of: {site}, {book:[author,title,year,href]}, {article:[author,title,year,href]} or {name}.
+function cite(e){
   const p=document.createElement('p');p.className='c';
-  if(Math.random()<.18){
-    const fresh=liveBooks.length&&Math.random()<.6;if(fresh)liveCount++;
-    const [author,title,year,href]=fresh?liveBooks.pop():nextBook(),em=document.createElement('em');
-    em.append(link(title,href||'https://openlibrary.org/search?q='+encodeURIComponent(title+' '+author.split(',')[0])));
-    p.append(author?author+(author.endsWith('.')?' ':'. '):'',em,(/[?!.]$/.test(title)?'':'.')+(year?` ${year}.`:''));
-  }else{
-    const fresh=liveSites.length&&Math.random()<.6;if(fresh)liveCount++;
-    const d=fresh?liveSites.pop():nextDomain();
-    p.append(link(d,'http://'+d));
-    if(d.length>20)p.style.fontSize=`min(1em,${160/d.length}vw)`; // long names shrink to stay on one line
+  if(e.site){
+    p.append(link(e.site,'http://'+e.site));
+    if(e.site.length>20)p.style.fontSize=`min(1em,${160/e.site.length}vw)`; // long names shrink to stay on one line
+  }else if(e.name)p.append(e.name);
+  else{
+    const [author,title,year,href]=e.book||e.article,stop=/[?!.]$/.test(title)?'':'.';
+    if(author)p.append(author+(author.endsWith('.')?' ':'. '));
+    if(e.book){const em=document.createElement('em');em.append(link(title,href||'https://openlibrary.org/search?q='+encodeURIComponent(title+' '+author.split(',')[0])));p.append(em,stop)}
+    else p.append('“',link(title,href),stop+'”');
+    if(year)p.append(` ${year}.`);
   }
   return p;
 }
+function citation(){
+  const isBook=Math.random()<.18,pool=isBook?liveBooks:liveSites,fresh=pool.length&&Math.random()<.6;
+  if(fresh)liveCount++;
+  return cite(isBook?{book:fresh?pool.pop():nextBook()}:{site:fresh?pool.pop():nextDomain()});
+}
 
 /* ---------- The crawl ---------- */
-let H=0,y=0,h=0,total=0,paused=still,hover=false,drag=null,speed=0,last=0,moved=false;
+let H=0,y=0,h=0,total=0,paused=still,hover=false,drag=null,speed=0,last=0,moved=false,hold=0;
 const n=x=>x.toLocaleString('en-US');
 const start=()=>H-innerHeight*(innerWidth<600?1.12:1.08);
 const top0=()=>track.firstElementChild===intro?start():0;
@@ -219,7 +255,7 @@ stage.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hover
 stage.addEventListener('focusout',()=>hover=false);
 stage.addEventListener('scroll',()=>stage.scrollTop=0);
 addEventListener('keydown',e=>{
-  if(panel.open||e.target.closest('button'))return;
+  if(panel.open||finder.open||e.target.closest('button'))return;
   if(e.key===' '){e.preventDefault();$('play').click()}
   const d={ArrowDown:-120,ArrowUp:120,PageDown:-innerHeight,PageUp:innerHeight}[e.key];
   if(d){e.preventDefault();y+=d;place()}
@@ -234,33 +270,86 @@ $('copy').onclick=async()=>{
   catch{const r=document.createRange(),s=getSelection();r.selectNodeContents($('cite'));s.removeAllRanges();s.addRange(r);$('copy').textContent='Selected; copy it from here'}
 };
 
-/* ---------- Drifting Bezier curves (same algorithm as the portfolio) ---------- */
-const bg=$('curves'),bx=bg.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
-const light=()=>root.dataset.theme==='light';
-let curves=[],rgb='';
-const readColor=()=>rgb=getComputedStyle(root).getPropertyValue('--curve-rgb').trim();
-function sizeCurves(){
-  const w=innerWidth,v=innerHeight;bg.width=w*dpr;bg.height=v*dpr;bx.setTransform(dpr,0,0,dpr,0,0);
-  if(curves.length&&curves.w===w){curves.v=v;return}
-  // Each curve is four points (start, two handles, end); each point has x, y and a velocity.
-  curves=Array.from({length:14},()=>({alpha:.09+Math.random()*.11,p:[.3,.22,.22,.3].map(s=>
-    ({x:Math.random()*w,y:Math.random()*v,vx:(Math.random()-.5)*s,vy:(Math.random()-.5)*s}))}));
-  curves.w=w;curves.v=v;
+/* ---------- Search ---------- */
+const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const asDomain=t=>{const d=t.trim().toLowerCase().replace(/^[a-z]+:\/\//,'').replace(/^www\./,'').split(/[\/?#:]/)[0];return /^([a-z0-9-]+\.)+[a-z]{2,}$/.test(d)?d:''};
+const json=async u=>JSON.parse(await get(u));
+let asked=0,shown=new Set();
+// Sends an entry into the crawl, at reading height, and holds the scroll for a moment.
+function spotlight(e){
+  finder.close();
+  const p=cite(e);p.classList.add('found');
+  const line=H-innerHeight*.5;
+  let next=[...track.children].find(c=>c!==intro&&c.offsetTop+y>line);
+  track.insertBefore(p,next||null);h=track.offsetHeight;total++;
+  y=Math.min(y,line-p.offsetTop);speed=0;hold=performance.now()+3500;place();
 }
-function drawCurves(f){
-  const {w,v}=curves;bx.clearRect(0,0,w,v);bx.lineWidth=.85;
-  for(const {alpha,p} of curves){
-    for(const q of p){
-      q.x+=q.vx*f;q.y+=q.vy*f;
-      if(q.x<0||q.x>w){q.vx*=-1;q.x=Math.max(0,Math.min(w,q.x))}
-      if(q.y<0||q.y>v){q.vy*=-1;q.y=Math.max(0,Math.min(v,q.y))}
-    }
-    bx.beginPath();bx.moveTo(p[0].x,p[0].y);bx.bezierCurveTo(p[1].x,p[1].y,p[2].x,p[2].y,p[3].x,p[3].y);
-    bx.strokeStyle=`rgba(${rgb},${alpha})`;bx.stroke();
+function hit(e,where){
+  const key=e.site||plain((e.book||e.article)[1]+' '+(e.book||e.article)[0].split(/[ ,]/)[0]);
+  if(shown.has(key))return;shown.add(key);
+  const li=document.createElement('li'),row=document.createElement('div'),tag=document.createElement('span'),b=document.createElement('button');
+  const p=cite(e);p.style.fontSize='';
+  tag.textContent=where;b.textContent='Show it in the scroll';b.onclick=()=>spotlight(e);
+  row.append(tag,b);li.append(p,row);$('hits').append(li);
+}
+function searchStored(q,d){
+  const words=plain(q).split(' '),joined=words.join('');
+  const needle=d||joined,found=[];
+  if(needle.length>2)for(const s of domains)if(d?s===d||s.endsWith('.'+d):s.replace(/-/g,'').includes(joined))found.push(s);
+  found.sort((a,b)=>(b===d)-(a===d)||a.length-b.length);
+  const inBooks=d?[]:books.filter(b=>{const t=' '+plain(b[1]+' '+b[0]);return words.every(w=>t.includes(' '+w))});
+  inBooks.sort((a,b)=>(plain(b[1])===words.join(' '))-(plain(a[1])===words.join(' ')));
+  for(const b of inBooks.slice(0,8))hit({book:b},'In the list');
+  for(const s of found.slice(0,inBooks.length?4:8))hit({site:s},'In the list');
+}
+async function searchOutside(q,d,still){
+  if(d){
+    if(shown.has(d))return 0;
+    const j=await json('https://dns.google/resolve?type=A&name='+encodeURIComponent(d));
+    if(still()&&j.Status===0)hit({site:d},'Registered on the web');
+    return 0;
   }
+  const words=plain(q).split(' '),match=t=>{t=' '+plain(t);return words.every(w=>t.includes(' '+w))},u=encodeURIComponent(q);
+  const jobs=[
+    json(`https://openlibrary.org/search.json?q=${u}&limit=12&fields=title,author_name,first_publish_year,key`).then(j=>{
+      if(still())for(const b of j.docs.filter(b=>match(b.title+' '+(b.author_name||[]).join(' '))).slice(0,6))
+        hit({book:[b.author_name?.[0]||'',b.title,b.first_publish_year||'','https://openlibrary.org'+b.key]},'Found on Open Library')}),
+    json(`https://api.crossref.org/works?query.bibliographic=${u}&rows=12&select=title,author,DOI,issued`).then(j=>{
+      const who=a=>[a.given,a.family].filter(Boolean).join(' ')||a.name||'';
+      if(still())for(const w of j.message.items.filter(w=>w.title?.[0]&&match(w.title[0]+' '+(w.author||[]).map(who).join(' '))).slice(0,4)){
+        const a=w.author||[],me=a.find(x=>match(who(x)))||a[0];
+        hit({article:[me?who(me)+(a.length>1?', et al':''):'',w.title[0].replace(/<[^>]+>/g,''),w.issued?.['date-parts']?.[0]?.[0]||'','https://doi.org/'+w.DOI]},'Found on Crossref')}}),
+    json(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${u}&srlimit=8&format=json&origin=*`).then(j=>{
+      if(still())for(const w of j.query.search.filter(w=>match(w.title)).slice(0,3))
+        hit({article:['',w.title,'','https://en.wikipedia.org/wiki/'+encodeURIComponent(w.title.replace(/ /g,'_'))]},'Found on Wikipedia')}),
+  ];
+  return (await Promise.allSettled(jobs)).filter(r=>r.status==='rejected').length;
 }
+$('ask').onsubmit=async e=>{
+  e.preventDefault();
+  const q=$('q').value.trim(),me=++asked,still=()=>me===asked,say=t=>$('say').textContent=t;
+  $('hits').replaceChildren();$('none').hidden=true;shown=new Set();
+  if(plain(q).length<2)return say('Type at least two letters.');
+  const d=asDomain(q);
+  if(d&&BAD.test(d))return say('That address is filtered out of this list.');
+  say('Searching…');
+  await Promise.allSettled([domainsReady,booksReady]);if(!still())return;
+  searchStored(q,d);
+  let missed=0;try{missed=await searchOutside(q,d,still)}catch{missed=1}
+  if(!still())return;
+  const c=shown.size;
+  say((c?`${c} ${c===1?'match':'matches'} for “${q}”.`:`Nothing found for “${q}”.`)+(missed?' Some outside sources didn’t answer, so there may be more.':''));
+  $('none').firstElementChild.textContent=(c?'Not you? ':'')+'You can still be cited: add yourself to the scroll for this visit, or ask to join the list for good.';
+  $('addme').onclick=()=>spotlight(d?{site:d}:{name:q});
+  $('issue').href='https://github.com/UbiquitousGabriel/Works-Cited-Everything/issues/new?title='+encodeURIComponent('Please cite: '+q);
+  $('none').hidden=false;
+};
+$('find').onclick=()=>{finder.showModal();$('q').focus();$('q').select()};
+$('shut').onclick=()=>finder.close();
+finder.addEventListener('click',e=>{if(e.target===finder&&e.clientY>finder.getBoundingClientRect().bottom)finder.close()});
 
 /* ---------- Bezier flower: the day / night button (from the business card) ---------- */
+const dpr=Math.min(devicePixelRatio||1,2),light=()=>root.dataset.theme==='light';
 const S=46,fc=$('flower').firstElementChild,fx=fc.getContext('2d');
 fc.width=fc.height=S*dpr;fx.scale(dpr,dpr);fx.lineCap='round';
 const RINGS=[{n:13,rm:1,hue:32,alpha:.72,spd:1,lw:.9},{n:10,rm:.7,hue:20,alpha:.45,spd:.65,lw:.75},{n:16,rm:1.3,hue:44,alpha:.32,spd:1.35,lw:.6}];
@@ -281,7 +370,7 @@ function drawFlower(t){
     for(const [w,k] of [[r.lw*3.5,.18],[r.lw,1]]){fx.lineWidth=w;fx.strokeStyle=`hsla(${r.hue},${sat}%,${lum}%,${al*k})`;fx.stroke()}
   });
 }
-function themed(){readColor();document.querySelector('meta[name=theme-color]').content=light()?'#f3ecdd':'#060606';if(still){drawCurves(0);drawFlower(3)}}
+function themed(){document.querySelector('meta[name=theme-color]').content=light()?'#f3ecdd':'#060606';if(still)drawFlower(3)}
 $('flower').onclick=()=>{
   const m=light()?'dark':'light';root.dataset.theme=m;
   try{localStorage.setItem('portfolio-theme',m)}catch{}
@@ -292,14 +381,14 @@ const watch=new MutationObserver(themed);watch.observe(root,{attributes:true,att
 /* ---------- One loop drives everything ---------- */
 function tick(t){
   const dt=Math.min(.05,(t-last)/1000||0);last=t;
-  const goal=paused||hover||drag||panel.open?0:innerHeight*.085;
+  const goal=paused||hover||drag||panel.open||finder.open||t<hold?0:innerHeight*.085;
   speed+=(goal-speed)*Math.min(1,dt*5);
   if(speed>.4){y-=speed*dt;place()}
-  if(!still){drawCurves(dt*60);drawFlower(t/1000)}
+  if(!still)drawFlower(t/1000)
   requestAnimationFrame(tick);
 }
-H=plane.offsetHeight;sizeCurves();themed();restart();label();live();
-addEventListener('resize',()=>{sizeCurves();size();if(still)drawCurves(0)});
+H=plane.offsetHeight;themed();restart();label();live();
+addEventListener('resize',size);
 requestAnimationFrame(tick);
 }
 </script></body></html>

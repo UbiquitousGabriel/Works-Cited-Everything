@@ -10,13 +10,17 @@ AI models are trained on more of the web and the library than anyone can list. T
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The whole site: crawl, curves, day/night flower, artist statement |
+| `index.html` | The whole site: crawl, search, day/night flower, artist statement |
 | `data/domains.csv` | Stored domains, one per line |
 | `data/books.csv` | Stored books: author, title, year |
 | `scripts/update_domains.py` | Adds new domains and removes blocklisted ones |
 | `.github/workflows/site.yml` | Runs the script every day, then deploys the site |
 
 While someone watches, the page also pulls live names from random Wikipedia articles (the sites they cite) and Open Library's catalog. If those are unreachable, it uses the stored lists.
+
+## Search
+
+Visitors can look for their name, book or website and send the result into the scroll. It checks the stored lists, then free services that need no key: Open Library, Crossref and Wikipedia for names and titles, and Google's public DNS for web addresses. "Ask to join for good" opens a pre-filled GitHub issue.
 
 ## Setup
 
